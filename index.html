@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Izajur Rahaman — SWE @ Graviton Research Capital</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #050810;
+    --bg2: #080d18;
+    --surface: #0d1628;
+    --border: #1a2a44;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --text: #e2eaf7;
+    --muted: #6b7fa3;
+    --mono: 'Space Mono', monospace;
+    --sans: 'Syne', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    overflow-x: hidden;
+  }
+
+  /* ─── CANVAS BG ─── */
+  #bg-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.35;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(5, 8, 16, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ─── SECTIONS ─── */
+  section {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.2s forwards;
+  }
+
+  .hero-name {
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.35s forwards;
+  }
+
+  .hero-name span {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-role {
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.5s forwards;
+  }
+
+  .hero-desc {
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.65s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.8s forwards;
+  }
+
+  .btn {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.75rem 1.8rem;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+    cursor: pointer;
+    display: inline-block;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 700;
+  }
+
+  .btn-primary:hover {
+    background: #00b8dd;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0, 212, 255, 0.3);
+  }
+
+  .btn-outline {
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  /* ─── STATS STRIP ─── */
+  .stats-strip {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--bg2);
+    padding: 1.5rem 3rem;
+    display: flex;
+    justify-content: center;
+    gap: 5rem;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--accent);
+    display: block;
+  }
+
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* ─── CONTAINER ─── */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 3rem;
+  }
+
+  /* ─── SECTION TITLE ─── */
+  .section-wrap {
+    padding: 6rem 0;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 200px;
+  }
+
+  /* ─── ABOUT ─── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .about-text p {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 1.2rem;
+  }
+
+  .about-text p strong { color: var(--text); }
+
+  .about-highlights {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .highlight-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.2rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .highlight-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+  }
+
+  .highlight-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .highlight-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+
+  .highlight-sub {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+
+  /* ─── EXPERIENCE ─── */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .timeline-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -2.4rem;
+    top: 0.25rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 10px var(--accent);
+  }
+
+  .timeline-dot.purple { background: var(--accent2); box-shadow: 0 0 10px var(--accent2); }
+  .timeline-dot.green { background: var(--accent3); box-shadow: 0 0 10px var(--accent3); }
+
+  .timeline-period {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.4rem;
+  }
+
+  .timeline-role {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-company {
+    font-size: 0.9rem;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+
+  .timeline-desc {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    padding: 0.25rem 0.7rem;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+  }
+
+  .tag.blue { border-color: rgba(0,212,255,0.3); color: var(--accent); }
+  .tag.purple { border-color: rgba(124,58,237,0.3); color: #a78bfa; }
+  .tag.green { border-color: rgba(16,185,129,0.3); color: var(--accent3); }
+
+  /* ─── SKILLS ─── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .skill-category {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem;
+    transition: border-color 0.2s;
+  }
+
+  .skill-category:hover { border-color: var(--accent); }
+
+  .skill-cat-title {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skill-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.8rem;
+  }
+
+  .skill-name {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--text);
+  }
+
+  .skill-bar-wrap {
+    width: 80px;
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .skill-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 2px;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1s ease;
+  }
+
+  /* ─── ACHIEVEMENTS ─── */
+  .achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .achievement-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.8rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .achievement-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2));
+  }
+
+  .achievement-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+  }
+
+  .achievement-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .achievement-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  .achievement-meta {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .achievement-desc {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ─── COMPETITIVE ─── */
+  .cp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .cp-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: block;
+  }
+
+  .cp-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,212,255,0.1);
+  }
+
+  .cp-platform {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+
+  .cp-handle {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+  }
+
+  .cp-detail {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  /* ─── EDUCATION ─── */
+  .edu-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+    transition: border-color 0.2s;
+  }
+
+  .edu-card:hover { border-color: var(--accent); }
+
+  .edu-badge {
+    width: 56px;
+    height: 56px;
+    border-radius: 4px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+
+  .edu-degree {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+  }
+
+  .edu-school {
+    font-size: 0.9rem;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  .edu-meta {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ─── CONTACT ─── */
+  .contact-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .contact-text h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+  }
+
+  .contact-text p {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .contact-link:hover {
+    border-color: var(--accent);
+    transform: translateX(4px);
+  }
+
+  .contact-link-icon {
+    font-size: 1.2rem;
+    width: 32px;
+    text-align: center;
+  }
+
+  .contact-link-text {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .contact-link:hover .contact-link-text { color: var(--text); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+
+  footer span { color: var(--accent); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ─── TICKER ─── */
+  .ticker-wrap {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 0.6rem 0;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+  }
+
+  .ticker {
+    display: flex;
+    gap: 4rem;
+    width: max-content;
+    animation: ticker 30s linear infinite;
+  }
+
+  .ticker-item {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .ticker-item .pos { color: var(--accent3); }
+  .ticker-item .neg { color: #f87171; }
+  .ticker-item .label { color: var(--text); font-weight: 700; margin-right: 0.4rem; }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero, .container { padding: 0 1.5rem; }
+    .about-grid, .contact-wrap { grid-template-columns: 1fr; }
+    .skills-grid, .cp-grid { grid-template-columns: 1fr 1fr; }
+    .achievements-grid { grid-template-columns: 1fr; }
+    .stats-strip { gap: 2.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">izajur.dev</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-tag">// Software Engineer · HFT · IIT Kharagpur</p>
+  <h1 class="hero-name">Izajur<br/><span>Rahaman</span></h1>
+  <p class="hero-role">SWE @ Graviton Research Capital</p>
+  <p class="hero-desc">
+    Building low-latency, high-performance systems at one of India's leading HFT firms.
+    IIT Kharagpur alum with a passion for algorithms, competitive programming, and pushing compute to its limits.
+  </p>
+  <div class="hero-actions">
+    <a href="#contact" class="btn btn-primary">Get in Touch</a>
+    <a href="#experience" class="btn btn-outline">View Experience</a>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="ticker-item"><span class="label">ALGO TRADING</span><span class="pos">▲ ACTIVE</span></span>
+    <span class="ticker-item"><span class="label">KICKSTART 2022</span><span class="pos">RANK #94</span></span>
+    <span class="ticker-item"><span class="label">IIT KGP GPA</span><span class="pos">9.57 / 10</span></span>
+    <span class="ticker-item"><span class="label">CODECHEF</span><span class="pos">izaj1999</span></span>
+    <span class="ticker-item"><span class="label">CODEFORCES</span><span class="pos">izaj</span></span>
+    <span class="ticker-item"><span class="label">PATENT</span><span class="pos">P10962-US</span></span>
+    <span class="ticker-item"><span class="label">KVPY FELLOW</span><span class="pos">IISc 2017</span></span>
+    <span class="ticker-item"><span class="label">KICKSTART 2021</span><span class="pos">RANK #120 (Rd E)</span></span>
+    <!-- repeat -->
+    <span class="ticker-item"><span class="label">ALGO TRADING</span><span class="pos">▲ ACTIVE</span></span>
+    <span class="ticker-item"><span class="label">KICKSTART 2022</span><span class="pos">RANK #94</span></span>
+    <span class="ticker-item"><span class="label">IIT KGP GPA</span><span class="pos">9.57 / 10</span></span>
+    <span class="ticker-item"><span class="label">CODECHEF</span><span class="pos">izaj1999</span></span>
+    <span class="ticker-item"><span class="label">CODEFORCES</span><span class="pos">izaj</span></span>
+    <span class="ticker-item"><span class="label">PATENT</span><span class="pos">P10962-US</span></span>
+    <span class="ticker-item"><span class="label">KVPY FELLOW</span><span class="pos">IISc 2017</span></span>
+    <span class="ticker-item"><span class="label">KICKSTART 2021</span><span class="pos">RANK #120 (Rd E)</span></span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-strip reveal">
+  <div class="stat">
+    <span class="stat-num">3+</span>
+    <span class="stat-label">Years @ Graviton</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">9.57</span>
+    <span class="stat-label">IIT KGP GPA</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">#94</span>
+    <span class="stat-label">Google Kickstart</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">1</span>
+    <span class="stat-label">US Patent</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">500+</span>
+    <span class="stat-label">Connections</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section-wrap" id="about">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">01.</span>
+      <h2 class="section-title">About Me</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I'm a <strong>Software Engineer at Graviton Research Capital</strong>, one of India's premier High-Frequency Trading firms. My work lives at the intersection of ultra-low-latency systems, algorithms, and quantitative research.</p>
+        <p>I graduated from <strong>IIT Kharagpur</strong> with a Dual Degree (B.Tech + M.Tech) in Electronics & Electrical Communication Engineering, achieving a GPA of <strong>9.57/10</strong>. My M.Tech specialization was in <strong>Visual Information Processing & Embedded Systems</strong>, with a minor in Computer Science.</p>
+        <p>Before Graviton, I interned at <strong>Adobe Research</strong> (Bengaluru) and <strong>Purdue University</strong>, where I worked on applied ML and research problems. I also received offers from <strong>Google</strong>, a testament to a rigorous 7-round interview process.</p>
+        <p>Outside of work, I'm an avid competitive programmer — ranked among the global top on Codeforces, CodeChef, and LeetCode.</p>
+      </div>
+      <div class="about-highlights reveal">
+        <div class="highlight-card">
+          <div class="highlight-icon">⚡</div>
+          <div class="highlight-title">HFT Systems</div>
+          <div class="highlight-sub">Low-latency trading infra</div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-icon">🧠</div>
+          <div class="highlight-title">Algorithms</div>
+          <div class="highlight-sub">Competitive programming</div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-icon">🔬</div>
+          <div class="highlight-title">ML Research</div>
+          <div class="highlight-sub">Adobe & Purdue internships</div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-icon">📜</div>
+          <div class="highlight-title">Patent Holder</div>
+          <div class="highlight-sub">Bot detection (P10962-US)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section-wrap" id="experience" style="background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">02.</span>
+      <h2 class="section-title">Experience</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="timeline reveal">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">Jun 2022 – Present · 3 yrs 10 mos</div>
+        <div class="timeline-role">Software Engineer</div>
+        <div class="timeline-company">Graviton Research Capital LLP · Gurugram, India</div>
+        <div class="timeline-desc">
+          Building and maintaining high-performance trading systems at one of India's leading HFT firms.
+          Working on ultra-low-latency execution engines, market data pipelines, and quantitative research infrastructure.
+        </div>
+        <div class="tag-list">
+          <span class="tag blue">C++</span>
+          <span class="tag blue">HFT</span>
+          <span class="tag blue">Low Latency</span>
+          <span class="tag blue">Algorithms</span>
+          <span class="tag blue">Systems Programming</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot purple"></div>
+        <div class="timeline-period">May 2021 – Aug 2021 · 4 mos</div>
+        <div class="timeline-role">Research Intern</div>
+        <div class="timeline-company">Adobe · Bengaluru, India</div>
+        <div class="timeline-desc">
+          Contributed to applied research at Adobe's India R&D lab. Worked on novel ML-driven solutions.
+          Received internship completion certification. Filed a US Patent (P10962-US) for bot activity detection
+          using topology-aware techniques developed during this tenure.
+        </div>
+        <div class="tag-list">
+          <span class="tag purple">Machine Learning</span>
+          <span class="tag purple">Computer Vision</span>
+          <span class="tag purple">Python</span>
+          <span class="tag purple">Research</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot green"></div>
+        <div class="timeline-period">May 2020 – Jul 2020 · 3 mos</div>
+        <div class="timeline-role">Research Intern</div>
+        <div class="timeline-company">Purdue University · Remote</div>
+        <div class="timeline-desc">
+          Worked on research problems in the field of computer science and engineering under faculty supervision
+          at one of the top US research universities. Contributed to ongoing research initiatives.
+        </div>
+        <div class="tag-list">
+          <span class="tag green">Research</span>
+          <span class="tag green">Algorithms</span>
+          <span class="tag green">Machine Learning</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section-wrap" id="skills">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">03.</span>
+      <h2 class="section-title">Skills</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-category">
+        <div class="skill-cat-title">Core Languages</div>
+        <div class="skill-item"><span class="skill-name">C++</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="95"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Python</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="90"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Java</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="80"></div></div></div>
+        <div class="skill-item"><span class="skill-name">C</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="85"></div></div></div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title">Systems & HFT</div>
+        <div class="skill-item"><span class="skill-name">Algorithms</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="98"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Low Latency</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="92"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Computer Networks</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="85"></div></div></div>
+        <div class="skill-item"><span class="skill-name">OS / Linux</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="88"></div></div></div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title">AI / Research</div>
+        <div class="skill-item"><span class="skill-name">Machine Learning</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="88"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Computer Vision</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="80"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Signal Processing</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="82"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Data Structures</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="98"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETITIVE PROGRAMMING -->
+<section class="section-wrap" id="achievements" style="background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">04.</span>
+      <h2 class="section-title">Competitive Programming</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="cp-grid reveal">
+      <a href="https://www.codechef.com/users/izaj1999" target="_blank" class="cp-card">
+        <div class="cp-platform">CodeChef</div>
+        <div class="cp-handle">izaj1999</div>
+        <div class="cp-detail">SK Izajur Rahaman</div>
+      </a>
+      <a href="https://codeforces.com/profile/izaj" target="_blank" class="cp-card">
+        <div class="cp-platform">Codeforces</div>
+        <div class="cp-handle">izaj</div>
+        <div class="cp-detail">Competitive Programmer</div>
+      </a>
+      <a href="https://leetcode.com" target="_blank" class="cp-card">
+        <div class="cp-platform">LeetCode</div>
+        <div class="cp-handle">Izajur Rahaman</div>
+        <div class="cp-detail">Active Problem Solver</div>
+      </a>
+    </div>
+
+    <div class="achievements-grid reveal">
+      <div class="achievement-card">
+        <div class="achievement-icon">🏆</div>
+        <div class="achievement-title">Google Kickstart 2022 — Round A</div>
+        <div class="achievement-meta">Global Rank #94</div>
+        <div class="achievement-desc">Top-100 finish in Google's prestigious global competitive programming contest, competing against tens of thousands of participants worldwide.</div>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-icon">🥇</div>
+        <div class="achievement-title">Google Kickstart 2021 — Round E</div>
+        <div class="achievement-meta">Global Rank #120</div>
+        <div class="achievement-desc">Personal best rank of 120 in Kickstart Round E 2021, demonstrating elite-level algorithmic problem-solving ability.</div>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-icon">🎓</div>
+        <div class="achievement-title">KVPY Fellowship</div>
+        <div class="achievement-meta">Indian Institute of Science, Bangalore · 2017</div>
+        <div class="achievement-desc">Highly competitive national fellowship awarded by IISc Bangalore to exceptional students in science. One of India's most prestigious academic honors.</div>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-icon">📄</div>
+        <div class="achievement-title">US Patent — Bot Activity Detection</div>
+        <div class="achievement-meta">P10962-US · Adobe Inc.</div>
+        <div class="achievement-desc">"Identifying Bot Activity Using Topology-Aware Techniques" — a patented method developed during the Adobe Research internship for distinguishing automated from human web traffic.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section-wrap">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">05.</span>
+      <h2 class="section-title">Education</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="reveal">
+      <div class="edu-card">
+        <div class="edu-badge">🎓</div>
+        <div>
+          <div class="edu-degree">Dual Degree — B.Tech + M.Tech</div>
+          <div class="edu-school">Indian Institute of Technology, Kharagpur</div>
+          <div class="edu-meta">
+            Electronics & Electrical Communication Engineering · 2017–2022<br/>
+            GPA: <strong style="color: var(--accent3)">9.57 / 10</strong><br/>
+            M.Tech Specialization: Visual Information Processing & Embedded Systems<br/>
+            Minor: Computer Science Engineering<br/>
+            Activities: Electric Vehicles Group
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section-wrap" id="contact" style="background: var(--bg2); border-top: 1px solid var(--border);">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">06.</span>
+      <h2 class="section-title">Get in Touch</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="contact-wrap reveal">
+      <div class="contact-text">
+        <h2>Let's<br/><span style="color: var(--accent)">Connect.</span></h2>
+        <p>Whether it's about trading systems, competitive programming, research collaborations, or just a good algorithmic challenge — my inbox is always open.</p>
+      </div>
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/in/izajur99/" target="_blank" class="contact-link">
+          <span class="contact-link-icon">💼</span>
+          <span class="contact-link-text">linkedin.com/in/izajur99</span>
+        </a>
+        <a href="https://www.codechef.com/users/izaj1999" target="_blank" class="contact-link">
+          <span class="contact-link-icon">🍴</span>
+          <span class="contact-link-text">CodeChef · izaj1999</span>
+        </a>
+        <a href="https://codeforces.com/profile/izaj" target="_blank" class="contact-link">
+          <span class="contact-link-icon">⚔️</span>
+          <span class="contact-link-text">Codeforces · izaj</span>
+        </a>
+        <a href="https://www.gravitonresearch.com" target="_blank" class="contact-link">
+          <span class="contact-link-icon">📈</span>
+          <span class="contact-link-text">Graviton Research Capital</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>Izajur Rahaman</span>. Built with precision.</p>
+  <p>SWE @ <span>Graviton Research Capital</span> · IIT Kharagpur</p>
+</footer>
+
+<script>
+// ── CANVAS GRID ANIMATION ──
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [], lines = [];
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+
+resize();
+window.addEventListener('resize', resize);
+
+// Create particles
+for (let i = 0; i < 60; i++) {
+  particles.push({
+    x: Math.random() * 1920,
+    y: Math.random() * 1080,
+    vx: (Math.random() - 0.5) * 0.3,
+    vy: (Math.random() - 0.5) * 0.3,
+    r: Math.random() * 1.5 + 0.5
+  });
+}
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+
+  // Draw connections
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if (dist < 180) {
+        ctx.strokeStyle = `rgba(0, 212, 255, ${0.12 * (1 - dist/180)})`;
+        ctx.lineWidth = 0.5;
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.stroke();
+      }
+    }
+  }
+
+  // Draw particles
+  particles.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+    ctx.fillStyle = 'rgba(0, 212, 255, 0.5)';
+    ctx.fill();
+
+    p.x += p.vx;
+    p.y += p.vy;
+    if (p.x < 0 || p.x > W) p.vx *= -1;
+    if (p.y < 0 || p.y > H) p.vy *= -1;
+  });
+
+  requestAnimationFrame(draw);
+}
+
+draw();
+
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      // Animate skill bars
+      e.target.querySelectorAll('.skill-bar').forEach(bar => {
+        const w = bar.dataset.w;
+        bar.style.transform = `scaleX(${w/100})`;
+      });
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
